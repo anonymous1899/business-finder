@@ -1,0 +1,11 @@
+rules_version = '2';
+// Server-mediated access model: users, workspaces/{id}/{members,leads,jobs,usage},
+// config, auditLogs and rateLimits are accessed only through verified server APIs.
+// No browser Firestore SDK reads or writes are needed. Admin SDK bypasses rules;
+// API membership checks and schema validation are the enforcement boundary.
+service cloud.firestore {
+ match /databases/{database}/documents {
+  match /{document=**} { allow read, write: if false; }
+ }
+}
+
