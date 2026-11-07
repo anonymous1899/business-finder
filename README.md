@@ -1,5 +1,7 @@
 # Business Finder
 
+**Local Firebase setup is now complete:** see [configured project and test results](docs/FIREBASE-SETUP.md). Start with `npm start -- --port 4322` and open `http://localhost:4322/register`.
+
 Next.js / Firebase application for evidence-based business research and lead management. **Payments are intentionally deferred.** No Stripe SDK, checkout, payment webhook, simulated payments, or paid-service activation is included.
 
 This is an initial implementation, **not a completed production SaaS**. Read [development status](docs/STATUS.md) before relying on a feature.

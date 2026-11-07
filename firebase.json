@@ -1,7 +1,10 @@
 {
   "firestore": {
     "rules": "firestore.rules",
-    "indexes": "firestore.indexes.json"
+    "indexes": "firestore.indexes.json",
+    "database": "(default)",
+    "location": "us-central1",
+    "edition": "standard"
   },
   "emulators": {
     "auth": {
@@ -9,6 +12,19 @@
     },
     "firestore": {
       "port": 8081
+    }
+  },
+  "auth": {
+    "providers": {
+      "emailPassword": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "Business Finder",
+        "supportEmail": "flashcode360@gmail.com",
+        "authorizedRedirectUris": [
+          "https://business-finder-20261107-7a6b.firebaseapp.com/__/auth/handler",
+          "http://localhost"
+        ]
+      }
     }
   }
 }

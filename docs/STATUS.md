@@ -1,3 +1,7 @@
+# Current update — 7 November 2026
+
+Firebase authentication and Firestore are now configured and live-tested. See [Firebase setup and verification](FIREBASE-SETUP.md). The status below records the original 6 November delivery; its Firebase credential/deployment blockers are superseded by this update. Payments remain deferred, and the other unfinished features remain unfinished.
+
 # Development status — 6 November 2026
 
 ## Overall
