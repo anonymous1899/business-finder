@@ -28,11 +28,11 @@ Windows sandbox note: Turbopack failed to canonicalize paths in the development 
 - `npm test`
 - `npm run build -- --webpack`
 
-Tests mock external dependencies; they do not consume paid quotas. Live authentication, Firestore rules deployment, queue delivery, and real provider smoke tests require your configuration and remain unverified.
+All 61 unit tests, lint, the website production build, and the mobile debug build pass locally. Live local Firebase sign-in/workspace flows and real discovery have also been exercised; see docs/FIREBASE-SETUP.md and docs/STATUS.md. Production Cloud Tasks delivery and native device builds remain unverified.
 
 ## Firebase setup
 
-Choose your Firebase project and confirm its Firestore edition/location before provisioning. No cloud project was created or paid plan enabled during development. The app uses the Admin SDK document API; confirm edition/index compatibility on the chosen database.
+The configured Firebase project is business-finder-20261107-7a6b, with Firestore Standard in us-central1. Billing is currently disabled. A different installation needs its own project and environment values.
 
 Enable Email/Password and Google under Firebase Authentication. Add your deployment domain and localhost to authorized domains. Set public web app configuration in the NEXT_PUBLIC_FIREBASE_* variables. These are Firebase client identifiers, not admin secrets.
 
@@ -94,11 +94,8 @@ Self-service subscription changes, recurring payments, dunning, cancellation, an
 
 ## Repository
 
-This deliverable has its own local Git repository. No remote was invented or pushed. To connect your repository:
+Website and Android/iOS app source are hosted in the private [anonymous1899/business-finder](https://github.com/anonymous1899/business-finder) repository. The website is at the root and the mobile app is in `mobile/`.
 
-```text
-git remote add origin YOUR_REPOSITORY_URL
-git push -u origin main
-```
+Firebase App Hosting configuration is prepared in `apphosting.yaml`. The public deployment is pending owner activation of Blaze billing and runtime/queue provisioning; no public URL is live yet.
 
 See [architecture and security](docs/ARCHITECTURE.md), [deployment](docs/DEPLOYMENT.md), and [status](docs/STATUS.md).
