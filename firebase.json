@@ -26,5 +26,21 @@
         ]
       }
     }
+  },
+  "apphosting": {
+    "backendId": "business-finder",
+    "rootDir": "/",
+    "ignore": [
+      "node_modules",
+      ".git",
+      ".next",
+      ".next-production",
+      "mobile",
+      ".env*",
+      "firebase-debug.log",
+      "firebase-debug.*.log",
+      "workers",
+      "tests"
+    ]
   }
 }

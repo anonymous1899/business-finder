@@ -40,6 +40,10 @@ export interface Business {
   latitude: number | null;
   longitude: number | null;
   phone: string | null;
+  email?: string | null;
+  emailSource?: string | null;
+  description?: string | null;
+  openingHours?: string | null;
   website: string | null;
   websiteStatus: WebsiteStatus;
   websiteConfidence: number | null;
@@ -164,6 +168,18 @@ export function normalizedName(s: string) {
     .toLowerCase()
     .normalize("NFKD")
     .replace(/[^a-z0-9]/g, "");
+}
+export function normalizeEmail(value: string): string | null {
+  const email = value
+    .trim()
+    .replace(/^mailto:/i, "")
+    .split("?")[0];
+  return email.length <= 254 &&
+    /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\.[a-z]{2,}$/i.test(
+      email,
+    )
+    ? email
+    : null;
 }
 export function normalizeUrl(s: string): string | null {
   try {

@@ -1,3 +1,12 @@
+# Mobile implementation — 9 November 2026
+
+Added a bundled React/Capacitor mobile client and generated Android Studio and Xcode projects. Email/password authentication, discovery, saved leads, pipeline stages/notes, history, usage and sign-out use the existing backend with verified Firebase bearer tokens. Exact-origin CORS and membership checks remain enforced. No server credential is included in the mobile bundle.
+
+Validated the mobile web build, Android asset/plugin sync, 55 backend tests, TypeScript, backend lint and live native-origin API requests. The mobile browser preview successfully signed in, returned 20 real Abilene/Texas restaurants and saved a lead. Native device testing, APK/AAB/IPA compilation and store release remain pending. No public backend exists yet; the release build deliberately rejects localhost. Android SDK/current JDK and Mac/Xcode/Swift/signing are not available here. Final iOS plugin sync and icons must be completed on a Mac. See [mobile setup](../mobile/README.md).
+
+# Discovery verified — 8 November 2026
+
+NextGIS is configured using a private endpoint in ignored local environment settings. A real authenticated Abilene, Texas restaurant search completed through the local worker and returned 20 records; all passed geographic checks. A separate user-browser search also completed and displays those results. Country/state/city filtering was repaired to avoid unsupported nested Overpass area filters. There are now 47 passing automated tests. This verifies local discovery, not all unfinished product features or production deployment. See [discovery setup](DISCOVERY-SETUP.md).
 # Current update — 7 November 2026
 
 Firebase authentication and Firestore are now configured and live-tested. See [Firebase setup and verification](FIREBASE-SETUP.md). The status below records the original 6 November delivery; its Firebase credential/deployment blockers are superseded by this update. Payments remain deferred, and the other unfinished features remain unfinished.
@@ -74,3 +83,27 @@ Payment methods, checkout, subscriptions, billing webhooks, payment failures, ca
 4. Complete team/deletion workflows and required intelligence integrations.
 5. Run browser/mobile QA, finalize operator policies, and deploy a staging build.
 6. Add payment integration only when the owner requests it.
+
+### Mobile visual refresh — November 9
+
+Applied a professional navy, white, and cobalt palette across authentication, discovery, lead cards, history, account, and bottom navigation. Replaced serif headings and the leaf symbol with sans-serif typography and a discovery icon. Android launcher/splash assets and the shared 1024px icon use the new palette.
+
+Reference: https://linear.app/mobile — compact mobile workflows and clear navigation; Business Finder retains its own branding.
+
+Validation: mobile TypeScript and debug Vite build passed; Android Capacitor sync passed with App and Browser plugins. Browser preview showed the real saved Blue Sky lead and its persisted Researching stage after the redesign. Native device builds and public HTTPS deployment remain outstanding as described in mobile/README.md.
+
+### Contact details and mobile result redesign — November 9
+
+- Discovery now preserves published OSM email, email source, description and opening-hours tags. Existing search snapshots do not retroactively gain new source fields.
+- Website verification extracts published mailto addresses from a business-matched website and, if needed, one same-origin contact page. Uses the existing bounded, public-IP-only fetcher. It does not guess emails or verify delivery. Contact-page failure preserves the website match.
+- Mobile result cards expose address, phone, email availability, website, source listing, retrieval date, opening hours, and verification evidence. A one-credit website research action updates the result; saving that result uses its research job so enriched data is retained.
+- Search settings collapse when a job is opened. Navy discovery header, richer contact cards, restrained category colors, clear action hierarchy, and smaller-screen layouts replace the sparse presentation.
+- Validation: 61 backend tests passed, root typecheck/lint and mobile debug build passed. Native device testing remains outstanding.
+
+## November 9 release preparation
+
+Website and mobile now share an indigo/navy visual system. The website has a split introduction and a workflow preview; dashboard, sign-in, and mobile result surfaces use the same colors and typography. Published contact details also appear in web result details.
+
+GitHub target: https://github.com/anonymous1899/business-finder (private). The root contains the Next.js website; mobile/ contains the bundled frontend and Android/iOS source projects. No signed mobile binaries or store uploads are included.
+
+Firebase App Hosting deployment configuration is in apphosting.yaml and firebase.json. The backend ID is business-finder in us-central1. Scaling is capped at two instances (this is not a spending cap). Billing was checked on November 9 and is disabled; no paid services have been enabled and no public deployment has occurred. The remaining provisioning steps are documented in DEPLOYMENT.md.

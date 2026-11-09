@@ -1,4 +1,5 @@
 const config = {
+  distDir: process.env.NEXT_BUILD_DIR || ".next",
   turbopack: { root: process.cwd() },
   serverExternalPackages: ["firebase-admin", "@google-cloud/tasks"],
   async headers() {

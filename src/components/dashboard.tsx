@@ -45,6 +45,10 @@ type Usage = {
   plan: { name: string; credits: number; leads: number; audits: number };
 };
 type ResultPage = { items: Business[]; next: string | null };
+const usStates =
+  "Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|District of Columbia|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming".split(
+    "|",
+  );
 async function api<T>(path: string, options?: RequestInit): Promise<T> {
   const r = await fetch("/api/v1/" + path, {
     ...options,
@@ -73,6 +77,7 @@ function Empty({
   );
 }
 export function Dashboard({ section }: { section: string }) {
+  const [searchCountry, setSearchCountry] = useState("US");
   const router = useRouter();
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -333,7 +338,11 @@ export function Dashboard({ section }: { section: string }) {
             <div className="form-grid">
               <label>
                 Country
-                <select name="country">
+                <select
+                  name="country"
+                  value={searchCountry}
+                  onChange={(event) => setSearchCountry(event.target.value)}
+                >
                   <option value="US">United States</option>
                   <option value="CA">Canada</option>
                   <option value="GB">United Kingdom</option>
@@ -342,7 +351,23 @@ export function Dashboard({ section }: { section: string }) {
               </label>
               <label>
                 State or province
-                <input name="region" placeholder="Optional" maxLength={100} />
+                {searchCountry === "US" ? (
+                  <select name="region" key="us-region">
+                    <option value="">Any state</option>
+                    {usStates.map((state) => (
+                      <option key={state} value={state}>
+                        {state}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <input
+                    key={searchCountry}
+                    name="region"
+                    placeholder="Optional — full name"
+                    maxLength={100}
+                  />
+                )}
               </label>
               <label>
                 City
@@ -506,15 +531,32 @@ export function Dashboard({ section }: { section: string }) {
                                 {b.address || "Address unavailable"}
                                 <br />
                                 {b.phone || "Phone unavailable"}
+                                <br />
+                                {b.email ? (
+                                  <a
+                                    className="text-link"
+                                    href={`mailto:${b.email}`}
+                                  >
+                                    {b.email}
+                                  </a>
+                                ) : (
+                                  "Public email not listed"
+                                )}
+                                <br />
+                                {b.openingHours || "Opening hours not listed"}
                               </p>
-                              {b.websiteStatus === "found" && b.website && (
+                              {b.description && <p>{b.description}</p>}
+                              {b.website && (
                                 <a
                                   className="text-link"
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   href={b.website}
                                 >
-                                  Verified website ↗
+                                  {b.websiteStatus === "found"
+                                    ? "Matched website"
+                                    : "Listed website"}{" "}
+                                  ↗
                                 </a>
                               )}
                               <p>
@@ -605,12 +647,22 @@ export function Dashboard({ section }: { section: string }) {
                 title={
                   job?.status === "completed"
                     ? "No businesses returned"
-                    : "Your next search starts here"
+                    : job?.status === "failed"
+                      ? "Search failed"
+                      : job && ["queued", "running"].includes(job.status)
+                        ? "Search in progress"
+                        : "Your next search starts here"
                 }
                 text={
                   job?.status === "completed"
-                    ? "Try another city or category. OpenStreetMap coverage varies."
-                    : "Choose a location and category above. Results will retain their source and verification status."
+                    ? "Check the city and state spelling, or try another category. OpenStreetMap coverage varies."
+                    : job?.status === "failed"
+                      ? job.error ||
+                        "The provider could not complete this search. Please try again later."
+                      : job && ["queued", "running"].includes(job.status)
+                        ? job.error ||
+                          "Waiting for the business data provider. Results will appear when the search completes."
+                        : "Choose a location and category above. Results will retain their source and verification status."
                 }
               />
             )}

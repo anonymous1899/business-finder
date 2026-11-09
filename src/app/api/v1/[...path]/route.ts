@@ -5,6 +5,7 @@ import { z } from "zod";
 import { auth, db, configured } from "@/lib/firebase/admin";
 import {
   workspace,
+  identity,
   administrator,
   ApiError,
   sameOrigin,
@@ -19,6 +20,7 @@ import {
   weightsSchema,
 } from "@/lib/domain";
 import { enqueue } from "@/lib/jobs";
+import { mobileCors, mobileOriginAllowed } from "@/lib/mobile-origin";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 type Context = { params: Promise<{ path: string[] }> };
@@ -44,11 +46,25 @@ async function handler(req: Request, ctx: Context) {
         throw new ApiError(413, "TOO_LARGE", "Request too large.");
       return JSON.parse(raw);
     };
-    if (route === "session" && method === "POST") {
+    if (
+      (route === "session" || route === "mobile/session") &&
+      method === "POST"
+    ) {
+      const nativeSession = route === "mobile/session";
       const { idToken } = z
         .object({ idToken: z.string().max(10000) })
-        .parse(await body());
-      const user = await auth().verifyIdToken(idToken, true);
+        .parse(
+          nativeSession
+            ? {
+                idToken: req.headers
+                  .get("authorization")
+                  ?.replace(/^Bearer /, ""),
+              }
+            : await body(),
+        );
+      const user = nativeSession
+        ? await identity(req)
+        : await auth().verifyIdToken(idToken, true);
       if (Date.now() / 1000 - user.auth_time > 300)
         throw new ApiError(401, "RECENT_LOGIN", "Please sign in again.");
       if (!user.email_verified)
@@ -77,6 +93,7 @@ async function handler(req: Request, ctx: Context) {
           role: "owner",
         });
       });
+      if (nativeSession) return NextResponse.json({ ok: true });
       const session = await auth().createSessionCookie(idToken, {
         expiresIn: 5 * 24 * 3600000,
       });
@@ -94,18 +111,16 @@ async function handler(req: Request, ctx: Context) {
       return NextResponse.json({ ok: true });
     }
     if (path[0] === "admin") {
-      const user = await administrator();
+      const user = await administrator(req);
       await rateLimit(user.uid);
       if (route === "admin/settings" && method === "PATCH") {
         const weights = weightsSchema.parse(await body());
         await db().doc("config/scoring").set({ weights });
-        await db()
-          .collection("auditLogs")
-          .add({
-            actor: user.uid,
-            action: "scoring.updated",
-            at: new Date().toISOString(),
-          });
+        await db().collection("auditLogs").add({
+          actor: user.uid,
+          action: "scoring.updated",
+          at: new Date().toISOString(),
+        });
         return NextResponse.json({ weights });
       }
       if (route === "admin/workspaces" && method === "PATCH") {
@@ -115,15 +130,13 @@ async function handler(req: Request, ctx: Context) {
         await db()
           .doc("workspaces/" + data.id)
           .update({ plan: data.plan });
-        await db()
-          .collection("auditLogs")
-          .add({
-            actor: user.uid,
-            action: "manual.plan",
-            workspaceId: data.id,
-            plan: data.plan,
-            at: new Date().toISOString(),
-          });
+        await db().collection("auditLogs").add({
+          actor: user.uid,
+          action: "manual.plan",
+          workspaceId: data.id,
+          plan: data.plan,
+          at: new Date().toISOString(),
+        });
         return NextResponse.json({ ok: true });
       }
       if (method === "GET") {
@@ -161,7 +174,7 @@ async function handler(req: Request, ctx: Context) {
         });
       }
     }
-    const ctxw = await workspace();
+    const ctxw = await workspace(req);
     await rateLimit(ctxw.user.uid);
     const { wid, ref, user } = ctxw;
     if (route === "workspaces/current" && method === "GET")
@@ -455,4 +468,20 @@ async function handler(req: Request, ctx: Context) {
     );
   }
 }
-export { handler as GET, handler as POST, handler as PATCH, handler as DELETE };
+async function apiHandler(req: Request, ctx: Context) {
+  const response = await handler(req, ctx);
+  mobileCors(req).forEach((value, key) => response.headers.set(key, value));
+  return response;
+}
+export function OPTIONS(req: Request) {
+  return new Response(null, {
+    status: mobileOriginAllowed(req.headers.get("origin")) ? 204 : 403,
+    headers: mobileCors(req),
+  });
+}
+export {
+  apiHandler as GET,
+  apiHandler as POST,
+  apiHandler as PATCH,
+  apiHandler as DELETE,
+};

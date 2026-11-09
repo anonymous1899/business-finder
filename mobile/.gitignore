@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env*
+!.env.example
+*.tsbuildinfo
+android/.gradle/
+android/local.properties
+android/**/build/
+ios/**/xcuserdata/
+ios/**/.build/
+*.keystore
+*.jks
+*.p12
+*.mobileprovision

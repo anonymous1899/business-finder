@@ -7,6 +7,12 @@ if (
   process.env.NODE_ENV !== "production"
 ) {
   console.log("Local Firestore worker started");
+  console.log(
+    "Discovery provider:",
+    process.env.OVERPASS_URL
+      ? new URL(process.env.OVERPASS_URL).hostname
+      : "not configured",
+  );
   const tick = async () => {
     try {
       const jobs = await db()

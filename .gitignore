@@ -6,3 +6,9 @@ node_modules/
 coverage/
 *-debug.log
 
+
+.next-production/
+.vercel/
+*.pem
+*.key
+*-server-key.json

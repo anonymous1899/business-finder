@@ -10,6 +10,10 @@
     "test": "vitest run",
     "lint": "eslint .",
     "worker": "tsx workers/run.ts",
+    "worker:local": "node --env-file=.env.local --import tsx workers/run.ts",
+    "mobile:dev": "npm --prefix mobile run dev",
+    "mobile:build": "npm --prefix mobile run build",
+    "mobile:debug": "npm --prefix mobile run build:debug",
     "bootstrap-owner": "tsx scripts/bootstrap-owner.ts",
     "format": "prettier --write src workers scripts tests"
   },

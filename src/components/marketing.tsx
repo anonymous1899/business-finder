@@ -1,6 +1,8 @@
 import Link from "next/link";
 import {
-  Compass,
+  ScanSearch,
+  MapPin,
+  Mail,
   ArrowUpRight,
   Search,
   ShieldCheck,
@@ -14,9 +16,9 @@ export function Brand() {
   return (
     <Link href="/" className="brand">
       <span className="brand-icon">
-        <Compass size={20} />
+        <ScanSearch size={20} />
       </span>
-      business finder<span style={{ color: "var(--accent)" }}>.</span>
+      Business Finder
     </Link>
   );
 }
@@ -193,37 +195,98 @@ export function FAQ() {
 export function Home() {
   return (
     <MarketingShell>
-      <section className="hero">
-        <div className="eyebrow">
-          <span>●</span> A clearer path to your next client
+      <section className="hero hero-split">
+        <div className="hero-copy">
+          <div className="eyebrow">
+            <span>●</span> Local discovery. Real possibilities.
+          </div>
+          <h1>
+            Your next client
+            <br />
+            <em>is out there.</em>
+          </h1>
+          <p>
+            Find local businesses, explore their public contact details, and
+            turn a promising search into your next conversation.
+          </p>
+          <div className="actions">
+            <Button asChild>
+              <Link href="/register">
+                Find businesses <ArrowRight size={17} />
+              </Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link href="/how-it-works">See how it works</Link>
+            </Button>
+          </div>
+          <small>
+            No payment required. Built for independent developers and agencies.
+          </small>
+          <div className="hero-tags">
+            <span>
+              <MapPin size={14} /> Search by location
+            </span>
+            <span>
+              <ShieldCheck size={14} /> Traceable sources
+            </span>
+          </div>
         </div>
-        <h1>
-          Find businesses that need
-          <br />
-          <em>better websites.</em>
-        </h1>
-        <p>
-          Discover local businesses, understand their online presence, and turn
-          your research into a focused pipeline of opportunities.
-        </p>
-        <div className="actions">
-          <Button asChild>
-            <Link href="/register">
-              Start finding opportunities <ArrowRight size={17} />
-            </Link>
-          </Button>
-          <Button asChild variant="outline">
-            <Link href="/how-it-works">See how it works</Link>
-          </Button>
-        </div>
-        <small>
-          No payment required. Built for independent developers and agencies.
-        </small>
+        <aside
+          className="workflow-visual"
+          aria-label="How Business Finder works"
+        >
+          <div className="workflow-top">
+            <span className="workflow-dot" /> YOUR DISCOVERY WORKSPACE{" "}
+            <ScanSearch size={20} />
+          </div>
+          <div className="workflow-title">
+            A little research.
+            <br />
+            <strong>A new connection.</strong>
+          </div>
+          <div className="workflow-step">
+            <span className="workflow-icon">
+              <Search size={21} />
+            </span>
+            <div>
+              <strong>Discover your market</strong>
+              <p>A city. A category. A focused shortlist.</p>
+            </div>
+            <span className="step-number">01</span>
+          </div>
+          <div className="workflow-step">
+            <span className="workflow-icon">
+              <Mail size={21} />
+            </span>
+            <div>
+              <strong>Get the details</strong>
+              <p>Public contacts, websites, and sources.</p>
+            </div>
+            <span className="step-number">02</span>
+          </div>
+          <div className="workflow-step">
+            <span className="workflow-icon">
+              <PanelsTopLeft size={21} />
+            </span>
+            <div>
+              <strong>Make the next move</strong>
+              <p>Save leads and track your progress.</p>
+            </div>
+            <span className="step-number">03</span>
+          </div>
+          <div className="workflow-bottom">
+            <span>DISCOVER</span>
+            <ArrowRight size={14} />
+            <span>RESEARCH</span>
+            <ArrowRight size={14} />
+            <span>CONNECT</span>
+          </div>
+        </aside>
       </section>
       <section className="preview">
         <div className="preview-top">
-          <span>YOUR NEXT OPPORTUNITY STARTS HERE</span>
-          <span className="pill">Interactive product tour</span>
+          <span>START WITH A PLACE YOU KNOW</span>
+          <span className="pill">Your first discovery</span>
         </div>
         <div className="preview-body">
           <h3>Explore a market.</h3>
@@ -261,8 +324,8 @@ export function Home() {
             </Button>
           </form>
           <div className="notice" style={{ marginBottom: 0 }}>
-            Your results will appear here after you sign in and run a search. No
-            sample businesses or invented scores.
+            Sign in to see live results. Public contact details vary by
+            business; every result keeps its source.
           </div>
         </div>
       </section>

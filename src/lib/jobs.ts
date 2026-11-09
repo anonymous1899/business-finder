@@ -11,6 +11,7 @@ import {
   defaultWeights,
 } from "./domain";
 import { overpass } from "./providers/overpass";
+import { ProviderError } from "./providers/error";
 import { verifyBusiness } from "./verification";
 export type JobKind = "search" | "verification" | "audit";
 export async function enqueue(
@@ -188,7 +189,20 @@ export async function processJob(wid: string, id: string) {
       batch.set(ref.collection("results").doc(b.id), b);
     await batch.commit();
     await settle("completed", null);
-  } catch {
+  } catch (error) {
+    console.error("Job processing failed", {
+      name: error instanceof Error ? error.name : "UnknownError",
+      message:
+        error instanceof Error
+          ? error.message
+              .replace(/https?:\/\/\S+/g, "[redacted URL]")
+              .slice(0, 500)
+          : "Unknown failure",
+    });
+    const reason =
+      error instanceof ProviderError
+        ? error.message
+        : "Provider operation failed.";
     if (job.attempts + 1 < 3) {
       await db().runTransaction(async (t) => {
         const latest = await t.get(ref);
@@ -196,14 +210,15 @@ export async function processJob(wid: string, id: string) {
           t.update(ref, {
             status: "queued",
             leaseUntil: Date.now() + 30000,
-            error: "Provider operation failed; retry scheduled.",
+            error: reason + " Retry scheduled.",
           });
       });
       throw new Error("Job retry required");
     }
     await settle(
       "failed",
-      "Provider operation failed after three attempts. Reserved credits refunded.",
+      reason +
+        " Search stopped after three attempts. Reserved credits refunded.",
     );
   }
   async function settle(status: string, error: string | null) {

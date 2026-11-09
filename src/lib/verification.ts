@@ -1,5 +1,10 @@
 import { load } from "cheerio";
-import { type Business, normalizedName, scoreBusiness } from "./domain";
+import {
+  type Business,
+  normalizedName,
+  normalizeEmail,
+  scoreBusiness,
+} from "./domain";
 import { safeFetch } from "./security/fetch";
 const social = [
   "facebook.com",
@@ -62,6 +67,68 @@ export async function verifyBusiness(
         ];
         if (result.websiteStatus === "found") {
           result.website = page.url;
+          if (!result.phone) {
+            const phoneLink = $('a[href^="tel:"]')
+              .first()
+              .attr("href")
+              ?.slice(4)
+              .trim();
+            if (phoneLink && /^\+?[\d\s().-]{7,30}$/.test(phoneLink))
+              result.phone = phoneLink;
+          }
+          result.description ||=
+            $('meta[name="description"]')
+              .attr("content")
+              ?.trim()
+              .slice(0, 600) || null;
+          // Only use published mail links on a website matched to this business.
+          const readEmail = (html: string) => {
+            const doc = load(html);
+            return (
+              doc('a[href^="mailto:"]')
+                .toArray()
+                .map((a) => normalizeEmail(doc(a).attr("href") || ""))
+                .find(Boolean) || null
+            );
+          };
+          if (!result.email) {
+            result.email = readEmail(page.html);
+            result.emailSource = result.email ? page.url : null;
+            if (!result.email) {
+              const contact = $("a[href]")
+                .toArray()
+                .map((a) => ({ href: $(a).attr("href")!, text: $(a).text() }))
+                .find(
+                  (a) =>
+                    /contact/i.test(a.text + " " + a.href) &&
+                    (() => {
+                      try {
+                        return (
+                          new URL(a.href, page.url).origin ===
+                          new URL(page.url).origin
+                        );
+                      } catch {
+                        return false;
+                      }
+                    })(),
+                );
+              if (contact)
+                try {
+                  const contactPage = await safeFetch(
+                    new URL(contact.href, page.url).toString(),
+                  );
+                  if (
+                    contactPage.status < 400 &&
+                    new URL(contactPage.url).origin === new URL(page.url).origin
+                  ) {
+                    result.email = readEmail(contactPage.html);
+                    result.emailSource = result.email ? contactPage.url : null;
+                  }
+                } catch {
+                  /* Contact page failure does not invalidate the website match. */
+                }
+            }
+          }
           if (audit)
             result.audit = {
               checkedAt: new Date().toISOString(),

@@ -37,6 +37,7 @@ vi.mock("../src/lib/firebase/admin", () => {
   };
 });
 import { enqueue, processJob } from "../src/lib/jobs";
+import { ProviderError } from "../src/lib/providers/error";
 const query = {
   country: "US" as const,
   city: "Austin",
@@ -103,4 +104,22 @@ it("keeps workspace usage isolated", async () => {
   m.store.set("workspaces/w2", { plan: "free" });
   await enqueue("w1", "u1", "request-one", "search", query);
   expect(m.store.has("workspaces/w2/usage/" + period)).toBe(false);
+});
+it("preserves a safe provider failure reason and refunds the failed job", async () => {
+  m.provider.mockRejectedValue(
+    new ProviderError("The business data provider timed out."),
+  );
+  const id = await enqueue("w1", "u1", "request-timeout", "search", query);
+  const path = "workspaces/w1/jobs/" + id;
+  m.store.set(path, { ...m.store.get(path), attempts: 2 });
+  await processJob("w1", id);
+  expect(m.store.get(path)).toMatchObject({
+    status: "failed",
+    error:
+      "The business data provider timed out. Search stopped after three attempts. Reserved credits refunded.",
+  });
+  expect(m.store.get("workspaces/w1/usage/" + period)).toMatchObject({
+    used: 0,
+    reserved: 0,
+  });
 });

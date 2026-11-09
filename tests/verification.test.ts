@@ -46,3 +46,61 @@ it("network failures do not mean no website", async () => {
       .websiteStatus,
   ).toBe("unavailable");
 });
+
+it("extracts a published email only from a matched business website", async () => {
+  vi.mocked(safeFetch).mockResolvedValue({
+    url: "https://cedar.example/",
+    status: 200,
+    html: '<body>Cedar Dental Austin<a href="mailto:hello@cedar.example?subject=Hi">Email</a></body>',
+  });
+  const result = await verifyBusiness({
+    ...b,
+    website: "https://cedar.example/",
+  });
+  expect(result.email).toBe("hello@cedar.example");
+  expect(result.emailSource).toBe("https://cedar.example/");
+});
+it("does not attach an unrelated website email to a business", async () => {
+  vi.mocked(safeFetch).mockResolvedValue({
+    url: "https://other.example/",
+    status: 200,
+    html: '<body>Different company<a href="mailto:wrong@other.example">Email</a></body>',
+  });
+  expect(
+    (await verifyBusiness({ ...b, website: "https://other.example/" })).email,
+  ).toBeUndefined();
+});
+it("checks a same-origin contact page without losing the website match on failure", async () => {
+  vi.mocked(safeFetch)
+    .mockResolvedValueOnce({
+      url: "https://cedar.example/",
+      status: 200,
+      html: '<body>Cedar Dental Austin<a href="/contact">Contact</a></body>',
+    })
+    .mockRejectedValueOnce(new Error("timeout"));
+  const result = await verifyBusiness({
+    ...b,
+    website: "https://cedar.example/",
+  });
+  expect(result.websiteStatus).toBe("found");
+  expect(result.email).toBeNull();
+});
+it("records the contact page as the source of a published email", async () => {
+  vi.mocked(safeFetch)
+    .mockResolvedValueOnce({
+      url: "https://cedar.example/",
+      status: 200,
+      html: '<body>Cedar Dental Austin<a href="/contact">Contact</a></body>',
+    })
+    .mockResolvedValueOnce({
+      url: "https://cedar.example/contact",
+      status: 200,
+      html: '<a href="mailto:office@cedar.example">Email us</a>',
+    });
+  const result = await verifyBusiness({
+    ...b,
+    website: "https://cedar.example/",
+  });
+  expect(result.email).toBe("office@cedar.example");
+  expect(result.emailSource).toBe("https://cedar.example/contact");
+});

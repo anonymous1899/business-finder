@@ -1,10 +1,12 @@
 import { reserveProviderRequest } from "./budget";
+import { ProviderError } from "./error";
 import { createHash } from "node:crypto";
 import {
   type Business,
   type SearchQuery,
   deduplicate,
   normalizeUrl,
+  normalizeEmail,
 } from "../domain";
 import { ApiError } from "../auth";
 export interface BusinessProvider {
@@ -39,7 +41,9 @@ export const overpass: BusinessProvider = {
     const [key, value] = categories[q.category];
     const escaped = (s: string) => JSON.stringify(s);
     const region = q.region
-      ? 'area["name"=' + escaped(q.region) + "](area.country)->.region;"
+      ? 'area["name"=' +
+        escaped(q.region) +
+        ']["boundary"="administrative"]->.region;'
       : "";
     const query =
       '[out:json][timeout:35][maxsize:16777216];area["ISO3166-1"=' +
@@ -48,13 +52,13 @@ export const overpass: BusinessProvider = {
       region +
       'area["name"=' +
       escaped(q.city) +
-      "](area." +
-      (q.region ? "region" : "country") +
-      ')->.city;nwr["' +
+      ']["boundary"="administrative"]->.city;nwr["' +
       key +
       '"="' +
       value +
-      '"]["name"](area.city);out center ' +
+      '"]["name"](area.city)(area.country)' +
+      (q.region ? "(area.region)" : "") +
+      ";out center " +
       q.limit +
       ";";
     await reserveProviderRequest("osm");
@@ -66,14 +70,31 @@ export const overpass: BusinessProvider = {
       },
       body: new URLSearchParams({ data: query }),
       signal: AbortSignal.timeout(45000),
+    }).catch((error: unknown) => {
+      const timedOut =
+        error instanceof Error &&
+        ["TimeoutError", "AbortError"].includes(error.name);
+      throw new ProviderError(
+        timedOut
+          ? "The business data provider timed out."
+          : "Unable to connect to the business data provider.",
+      );
     });
     if (!response.ok)
-      throw new Error("Provider request failed: " + response.status);
+      throw new ProviderError(
+        response.status === 401 || response.status === 403
+          ? "The business data provider rejected its credentials."
+          : response.status === 429
+            ? "The business data provider is rate-limiting requests."
+            : "The business data provider is unavailable (HTTP " +
+              response.status +
+              ").",
+      );
     const text = await response.text();
     if (text.length > 16000000) throw new Error("Provider response too large");
     const json = JSON.parse(text) as { elements: Element[]; remark?: string };
     if (json.remark)
-      throw new Error(
+      throw new ProviderError(
         "Provider returned incomplete data; retry with a smaller query.",
       );
     return deduplicate(
@@ -96,6 +117,14 @@ export const overpass: BusinessProvider = {
             latitude: e.lat ?? e.center?.lat ?? null,
             longitude: e.lon ?? e.center?.lon ?? null,
             phone: t["contact:phone"] || t.phone || null,
+            email: normalizeEmail(t["contact:email"] || t.email || ""),
+            emailSource: normalizeEmail(t["contact:email"] || t.email || "")
+              ? `https://www.openstreetmap.org/${e.type}/${e.id}`
+              : null,
+            description:
+              (t["description:en"] || t.description || "").slice(0, 600) ||
+              null,
+            openingHours: t.opening_hours?.slice(0, 300) || null,
             website: normalizeUrl(t["contact:website"] || t.website || ""),
             websiteStatus: "not_checked" as const,
             websiteConfidence: null,

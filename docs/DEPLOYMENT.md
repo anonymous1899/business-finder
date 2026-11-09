@@ -43,3 +43,19 @@ Complete the unimplemented production requirements in STATUS.md; run Firestore e
 ## Payments
 
 Do not configure Stripe yet. Future work should implement a payment-provider interface, verified webhook signatures, event idempotency, entitlement transitions, failed-payment policy, cancellation, and reconciliation. Confirm merchant eligibility with the chosen provider when payment work starts.
+
+## Prepared Firebase App Hosting deployment
+
+`apphosting.yaml` is the selected deployment configuration. It uses the existing Firebase project and public Firebase web configuration, native CORS origins, scale-to-zero, and maxInstances=2. The runtime must use its own managed service identity with Firebase Authentication Admin and Firestore User roles; do not upload the local development service-account key.
+
+Remaining external steps:
+
+1. Owner enables Blaze billing for business-finder-20261107-7a6b. This incurs usage-based charges beyond free allowances; payment collection inside Business Finder remains disabled.
+2. Create the App Hosting backend `business-finder` in `us-central1` and record its returned HTTPS URL. Give only its runtime identity the necessary Auth/Firestore and Tasks enqueue permissions.
+3. Deploy workers/Dockerfile to a private Cloud Run service with a dedicated runtime identity. Create the `business-finder-jobs` Cloud Tasks queue, dispatch concurrency 1. Set the worker timeout to at least 600 seconds and configure its exact WORKER_URL/token audience.
+4. Create `business-finder-tasks@business-finder-20261107-7a6b.iam.gserviceaccount.com` for task invocations. Grant Cloud Run Invoker on the worker only, and permit the app runtime to act as this identity for task creation. Configure Firebase/Firestore access for the worker runtime.
+5. Store the provider URL in Secret Manager as `business-finder-overpass-url`, the HTTPS app origin as `business-finder-app-url`, and the worker origin as `business-finder-worker-url`. Grant only the required runtimes access.
+6. Deploy only App Hosting (`firebase deploy --only apphosting`). Add its returned hostname to Firebase Auth authorized domains. Verify sign-in, one discovery job, results, and lead saving on the public URL.
+7. Set the mobile release VITE_API_BASE_URL to that verified HTTPS origin, build and sync native projects. Android signing and Mac/Xcode iOS build/signing remain separate from uploading source to GitHub.
+
+The source repository includes CI checks for the website and mobile frontend. CI builds do not deploy, provision billing, expose credentials, or publish native apps.
