@@ -29,7 +29,7 @@ for (const [density, size] of [
       width: canvas,
       height: canvas,
       channels: 4,
-      background: "#4b50dc",
+      background: "#bf4828",
     },
   })
     .composite([
@@ -48,7 +48,7 @@ for (const folder of await fs.readdir(android)) {
     const { width, height } = await sharp(file).metadata();
     const size = Math.round(Math.min(width, height) * 0.22);
     const buffer = await sharp({
-      create: { width, height, channels: 4, background: "#f4f6fa" },
+      create: { width, height, channels: 4, background: "#f7f6f2" },
     })
       .composite([
         {
@@ -66,10 +66,10 @@ for (const folder of await fs.readdir(android)) {
 }
 await fs.writeFile(
   path.join(android, "values/ic_launcher_background.xml"),
-  '<?xml version="1.0" encoding="utf-8"?><resources><color name="ic_launcher_background">#4b50dc</color></resources>',
+  '<?xml version="1.0" encoding="utf-8"?><resources><color name="ic_launcher_background">#bf4828</color></resources>',
 );
 await sharp(icon)
-  .flatten({ background: "#4b50dc" })
+  .flatten({ background: "#bf4828" })
   .resize(1024, 1024)
   .png()
   .toFile(path.join(root, "resources/app-icon-1024.png"));

@@ -31,6 +31,12 @@ import {
   Globe,
   Building2,
   Sparkles,
+  Coffee,
+  Utensils,
+  Stethoscope,
+  Scissors,
+  Wrench,
+  Hotel,
 } from "lucide-react";
 import {
   api,
@@ -68,6 +74,9 @@ const categories = [
 ];
 
 function App() {
+  const [category, setCategory] = useState("restaurant");
+  const [contactFilter, setContactFilter] = useState("all");
+  const [resultQuery, setResultQuery] = useState("");
   const [research, setResearch] = useState<{
     id: string;
     businessId: string;
@@ -139,6 +148,8 @@ function App() {
       setResearch(null);
       setResultSources({});
       setResults([]);
+      setContactFilter("all");
+      setResultQuery("");
       setLeads([]);
       setHistory([]);
       setUsage(null);
@@ -332,6 +343,8 @@ function App() {
         body: JSON.stringify(input),
       });
       setResults([]);
+      setContactFilter("all");
+      setResultQuery("");
       setCursor(null);
       setSaved(new Set());
       setResultSources({});
@@ -749,7 +762,7 @@ function App() {
         </div>
         <span className="plan">{usage?.plan.name || "Free"}</span>
       </header>
-      <main className="content">
+      <main className="content" key={tab}>
         {error && (
           <div className="message" role="alert">
             {error}
@@ -767,18 +780,32 @@ function App() {
           <>
             <section className="discovery-hero">
               <span className="eyebrow">
-                <span className="live-dot" /> YOUR NEXT BUSINESS CONNECTION
+                <span className="live-dot" /> YOUR DISCOVERY WORKSPACE
               </span>
               <h1>
-                Find your next
+                A new connection
                 <br />
-                <span className="accent">opportunity.</span>
+                <span className="accent">starts here.</span>
               </h1>
               <p className="intro">
-                Explore local businesses. Find contact details.
-                <br />
-                Build a pipeline worth following up.
+                Find the right businesses. Make your next move.
               </p>
+              {usage && (
+                <div className="credit-meter">
+                  <span>
+                    <strong>
+                      {Math.max(
+                        0,
+                        usage.plan.credits - usage.used - usage.reserved,
+                      )}
+                    </strong>{" "}
+                    credits available
+                  </span>
+                  <button type="button" onClick={() => setTab("history")}>
+                    <Clock size={14} /> Recent searches
+                  </button>
+                </div>
+              )}
             </section>
             <details
               className="search-panel"
@@ -843,16 +870,34 @@ function App() {
                     maxLength={100}
                   />
                 </label>
-                <label>
-                  Business category
-                  <select name="category">
-                    {categories.map(([v, l]) => (
-                      <option key={v} value={v}>
-                        {l}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                <fieldset className="category-picker">
+                  <legend>What are you looking for?</legend>
+                  <input type="hidden" name="category" value={category} />
+                  <div className="category-options">
+                    {categories.map(([v, l], i) => {
+                      const Icon = [
+                        Utensils,
+                        Coffee,
+                        Stethoscope,
+                        Scissors,
+                        Wrench,
+                        Hotel,
+                      ][i];
+                      return (
+                        <button
+                          type="button"
+                          key={v}
+                          aria-pressed={category === v}
+                          className={category === v ? "selected" : ""}
+                          onClick={() => setCategory(v)}
+                        >
+                          <Icon size={19} />
+                          <span>{l}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </fieldset>
                 <label>
                   Business name <span className="optional">optional</span>
                   <input
@@ -887,6 +932,36 @@ function App() {
                   Open a website, check public contact details, or research a
                   business before saving it.
                 </p>
+                {results.length > 0 && (
+                  <div className="result-toolbar">
+                    <label className="result-search">
+                      <Search size={16} />
+                      <input
+                        aria-label="Filter loaded businesses by name"
+                        placeholder="Find in these results…"
+                        value={resultQuery}
+                        onChange={(e) => setResultQuery(e.target.value)}
+                      />
+                    </label>
+                    <div className="filter-pills" aria-label="Contact filters">
+                      {[
+                        ["all", "All results"],
+                        ["email", "Has email"],
+                        ["phone", "Has phone"],
+                        ["website", "Has website"],
+                      ].map(([id, label]) => (
+                        <button
+                          type="button"
+                          key={id}
+                          aria-pressed={contactFilter === id}
+                          onClick={() => setContactFilter(id)}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
                 {["queued", "running"].includes(job.status) ? (
                   <div className="message" role="status">
                     Searching… {job.error || "We’ll show your results here."}
@@ -903,7 +978,46 @@ function App() {
                     category.
                   </p>
                 ) : null}
-                {results.map((b) => card(b))}
+                {results
+                  .filter(
+                    (b) =>
+                      b.name
+                        .toLowerCase()
+                        .includes(resultQuery.toLowerCase()) &&
+                      (contactFilter === "all" ||
+                        Boolean(
+                          b[contactFilter as "email" | "phone" | "website"],
+                        )),
+                  )
+                  .map((b) => card(b))}
+                {results.length > 0 &&
+                  !results.some(
+                    (b) =>
+                      b.name
+                        .toLowerCase()
+                        .includes(resultQuery.toLowerCase()) &&
+                      (contactFilter === "all" ||
+                        Boolean(
+                          b[contactFilter as "email" | "phone" | "website"],
+                        )),
+                  ) && (
+                    <div className="empty">
+                      <Search size={28} />
+                      <h3>No results match these filters</h3>
+                      <p>
+                        Filters apply to the businesses loaded in this search.
+                      </p>
+                      <button
+                        className="secondary"
+                        onClick={() => {
+                          setResultQuery("");
+                          setContactFilter("all");
+                        }}
+                      >
+                        Clear filters
+                      </button>
+                    </div>
+                  )}
                 {cursor && (
                   <button
                     className="secondary"
@@ -979,6 +1093,8 @@ function App() {
                   onClick={() => {
                     setResultsLoading(true);
                     setResults([]);
+                    setContactFilter("all");
+                    setResultQuery("");
                     setCursor(null);
                     setJob(item);
                     setResearch(null);

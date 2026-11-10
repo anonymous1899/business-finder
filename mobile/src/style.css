@@ -5,8 +5,8 @@
     BlinkMacSystemFont,
     "Segoe UI",
     sans-serif;
-  color: #18243b;
-  background: #f3f5f9;
+  color: #242823;
+  background: #f7f6f2;
   font-synthesis: none;
   -webkit-text-size-adjust: 100%;
   font-size: 14px;
@@ -37,7 +37,7 @@ button {
   justify-content: center;
   gap: 8px;
   padding: 12px 18px;
-  background: #4b50dc;
+  background: #bf4828;
   color: #fff;
   font-weight: 650;
   cursor: pointer;
@@ -56,7 +56,7 @@ summary:focus-visible {
   outline-offset: 3px;
 }
 a {
-  color: #4448c8;
+  color: #a83b20;
   text-underline-offset: 3px;
 }
 h1,
@@ -111,7 +111,7 @@ header {
   width: 35px;
   height: 35px;
   padding: 7px;
-  background: #4b50dc;
+  background: #bf4828;
   color: #fff;
   border-radius: 11px;
 }
@@ -123,7 +123,7 @@ header {
   padding: 7px 11px;
   border-radius: 8px;
   background: #eef1ff;
-  color: #4448c8;
+  color: #a83b20;
 }
 .content {
   max-width: 660px;
@@ -145,7 +145,7 @@ header {
   padding: 30px;
   border-radius: 24px;
   background:
-    radial-gradient(ellipse at 100% 0%, #424997 0, transparent 65%), #17213d;
+    radial-gradient(ellipse at 100% 0%, #464e45 0, transparent 65%), #252a26;
   box-shadow: 0 12px 28px #18295314;
   margin-bottom: 22px;
 }
@@ -195,7 +195,7 @@ header {
   border: 1px solid #e2e7f0;
   border-radius: 18px;
   margin-bottom: 24px;
-  box-shadow: 0 4px 15px #18243b03;
+  box-shadow: 0 4px 15px #24282303;
 }
 .search-panel > summary {
   display: flex;
@@ -216,7 +216,7 @@ header {
   content: "−";
 }
 .search-panel > summary svg {
-  color: #4b50dc;
+  color: #bf4828;
 }
 .search-form {
   padding: 0 22px 20px;
@@ -309,7 +309,7 @@ textarea {
   border-radius: 20px;
   padding: 22px;
   margin: 18px 0;
-  box-shadow: 0 5px 18px #18243b04;
+  box-shadow: 0 5px 18px #24282304;
 }
 .business-top {
   display: flex;
@@ -333,9 +333,9 @@ textarea {
   font-size: 22px;
   font-weight: 750;
   border-radius: 14px;
-  background: #ecf0ff;
-  color: #4b50dc;
-  border: 1px solid #dde5ff;
+  background: #f8eae2;
+  color: #bf4828;
+  border: 1px solid #edcfc1;
 }
 .business:nth-of-type(3n + 2) .monogram {
   background: #fff3df;
@@ -448,18 +448,18 @@ textarea {
 }
 .quiet {
   background: transparent;
-  color: #4b50dc;
+  color: #bf4828;
   font-size: 12px;
   padding: 10px;
 }
 .card-actions .quiet {
   margin-left: auto;
-  background: #4b50dc;
+  background: #bf4828;
   color: #fff;
 }
 .secondary {
-  background: #edf1ff;
-  color: #4448c8;
+  background: #f8eae2;
+  color: #a83b20;
 }
 .research-button {
   font-size: 11px;
@@ -492,7 +492,7 @@ summary {
   width: 100%;
   background: #fff;
   border: 1px solid #e0e6ef;
-  color: #18243b;
+  color: #242823;
   justify-content: space-between;
   text-align: left;
   padding: 20px;
@@ -507,9 +507,9 @@ summary {
   display: flex;
   gap: 4px;
   align-items: center;
-  color: #4b50dc;
+  color: #bf4828;
   font-size: 10px;
-  background: #edf1ff;
+  background: #f8eae2;
   border-radius: 7px;
   padding: 6px;
 }
@@ -541,7 +541,7 @@ summary {
 .usage strong {
   font-size: 52px;
   letter-spacing: -2px;
-  color: #4b50dc;
+  color: #bf4828;
 }
 .usage span {
   font-size: 12px;
@@ -570,7 +570,7 @@ summary {
   border-radius: 18px;
   padding: 24px;
   margin-top: 22px;
-  box-shadow: 0 8px 24px #18243b05;
+  box-shadow: 0 8px 24px #24282305;
 }
 .google-signin {
   width: 100%;
@@ -587,7 +587,7 @@ summary {
 }
 .text-button {
   background: none;
-  color: #4b50dc;
+  color: #bf4828;
   min-height: 44px;
   padding: 7px 0;
   font-size: 12px;
@@ -610,7 +610,7 @@ summary {
   border: 1px solid #e2e7ef;
   border-bottom: 0;
   border-radius: 20px 20px 0 0;
-  box-shadow: 0 -5px 20px #18243b04;
+  box-shadow: 0 -5px 20px #24282304;
   padding: 9px 10px calc(9px + env(safe-area-inset-bottom));
 }
 .app > nav button {
@@ -626,8 +626,8 @@ summary {
   min-height: 52px;
 }
 .app > nav button.active {
-  color: #4b50dc;
-  background: #eff3ff;
+  color: #bf4828;
+  background: #f7eee7;
   font-weight: 750;
 }
 @media (min-width: 700px) {
@@ -696,17 +696,17 @@ summary {
   box-shadow: 0 7px 22px #26345c07;
 }
 .brand svg {
-  background: #4b50dc;
+  background: #bf4828;
 }
 .app > nav {
   border-radius: 16px 16px 0 0;
 }
 .app > nav button.active {
-  background: #eeefff;
+  background: #f8eae2;
 }
 .result-count {
-  background: #eeefff;
-  color: #4448c8;
+  background: #f8eae2;
+  color: #a83b20;
 }
 .search-panel {
   border-radius: 16px;
@@ -715,5 +715,215 @@ summary {
   background: #f9faff;
 }
 .welcome {
-  background: radial-gradient(ellipse at 100% 0, #eeefff, transparent 55%);
+  background: radial-gradient(ellipse at 100% 0, #f8eae2, transparent 55%);
+}
+/* Reference-led discovery workspace */
+.discovery-hero {
+  background: transparent;
+  color: #242823;
+  padding: 12px 2px 24px;
+  box-shadow: none;
+  border: 0;
+  overflow: visible;
+}
+.discovery-hero::before,
+.discovery-hero::after {
+  display: none;
+}
+.discovery-hero .eyebrow {
+  color: #73786e;
+  font-size: 10px;
+  letter-spacing: 1.6px;
+}
+.discovery-hero h1 {
+  font-size: 40px;
+  line-height: 1.08;
+  letter-spacing: -1.8px;
+  margin: 14px 0;
+}
+.discovery-hero .accent {
+  color: #bf4828;
+}
+.discovery-hero p {
+  color: #666e62;
+  max-width: 340px;
+}
+.credit-meter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid #dedfd6;
+  padding-top: 14px;
+  margin-top: 20px;
+  font-size: 12px;
+  color: #62695e;
+}
+.credit-meter strong {
+  color: #242823;
+}
+.credit-meter button {
+  padding: 6px;
+  background: transparent;
+  color: #a83b20;
+  font-size: 11px;
+  min-height: 44px;
+}
+.search-panel {
+  background: #fff;
+  border: 1px solid #e3e3da;
+  box-shadow: 0 5px 20px #30352f04;
+  padding: 22px;
+  border-radius: 20px;
+}
+.category-picker {
+  border: 0;
+  margin: 0 0 20px;
+  padding: 0;
+  min-width: 0;
+}
+.category-picker legend {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 0;
+  margin-bottom: 12px;
+  color: #444c40;
+}
+.category-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.category-options button {
+  flex-direction: column;
+  gap: 8px;
+  min-height: 76px;
+  padding: 12px 3px;
+  border: 1px solid #e6e7df;
+  background: #fafaf7;
+  color: #596151;
+  font-size: 11px;
+  font-weight: 600;
+  transition:
+    background 0.18s,
+    border-color 0.18s,
+    transform 0.18s;
+}
+.category-options button.selected {
+  background: #fbede5;
+  border-color: #c95a38;
+  color: #a1391e;
+  box-shadow: 0 0 0 1px #c95a3812;
+}
+.category-options button:hover {
+  border-color: #c95a38;
+}
+.result-toolbar {
+  margin: 16px 0 20px;
+}
+.result-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid #dedfd6;
+  border-radius: 12px;
+  padding: 0 12px;
+  margin: 0;
+}
+.result-search input {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  margin: 0;
+  min-width: 0;
+  padding: 13px 0;
+}
+.filter-pills {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 10px 0 3px;
+}
+.filter-pills button {
+  flex-shrink: 0;
+  min-height: 44px;
+  border-radius: 24px;
+  background: #fff;
+  color: #5e6656;
+  border: 1px solid #dedfd6;
+  font-size: 11px;
+  padding: 8px 13px;
+}
+.filter-pills button[aria-pressed="true"] {
+  background: #30362e;
+  border-color: #30362e;
+  color: #fff;
+}
+.contact-grid {
+  background: #fafaf6;
+}
+.business {
+  border-color: #e1e3d9;
+  box-shadow: 0 4px 16px #30352f04;
+  border-radius: 18px;
+}
+.app > nav {
+  border-top: 1px solid #e1e3d9;
+  background: #fffffff5;
+  backdrop-filter: blur(16px);
+}
+.app > nav button {
+  color: #68705f;
+}
+.app > nav button.active {
+  color: #a83b20;
+  background: #fbede5;
+}
+.content {
+  animation: surface-in 0.22s ease-out;
+}
+@keyframes surface-in {
+  from {
+    opacity: 0.3;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline-color: #bf4828;
+}
+@media (max-width: 390px) {
+  .discovery-hero h1 {
+    font-size: 35px;
+  }
+  .search-panel {
+    padding: 17px;
+  }
+  .credit-meter {
+    font-size: 11px;
+  }
+  .category-options {
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+.discovery-hero h1 {
+  color: #242823;
+}
+.discovery-hero .intro {
+  color: #666e62;
 }

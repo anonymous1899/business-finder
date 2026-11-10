@@ -2,7 +2,6 @@ import Link from "next/link";
 import {
   ScanSearch,
   MapPin,
-  Mail,
   ArrowUpRight,
   Search,
   ShieldCheck,
@@ -12,6 +11,7 @@ import {
 } from "lucide-react";
 import { Button } from "./ui/button";
 import { Theme } from "./theme";
+import { MarketIllustration } from "./market-illustration";
 export function Brand() {
   return (
     <Link href="/" className="brand">
@@ -198,12 +198,12 @@ export function Home() {
       <section className="hero hero-split">
         <div className="hero-copy">
           <div className="eyebrow">
-            <span>●</span> Local discovery. Real possibilities.
+            <span>●</span> A little local knowledge. A lot of potential.
           </div>
           <h1>
-            Your next client
+            Good businesses.
             <br />
-            <em>is out there.</em>
+            <em>Great possibilities.</em>
           </h1>
           <p>
             Find local businesses, explore their public contact details, and
@@ -231,57 +231,7 @@ export function Home() {
             </span>
           </div>
         </div>
-        <aside
-          className="workflow-visual"
-          aria-label="How Business Finder works"
-        >
-          <div className="workflow-top">
-            <span className="workflow-dot" /> YOUR DISCOVERY WORKSPACE{" "}
-            <ScanSearch size={20} />
-          </div>
-          <div className="workflow-title">
-            A little research.
-            <br />
-            <strong>A new connection.</strong>
-          </div>
-          <div className="workflow-step">
-            <span className="workflow-icon">
-              <Search size={21} />
-            </span>
-            <div>
-              <strong>Discover your market</strong>
-              <p>A city. A category. A focused shortlist.</p>
-            </div>
-            <span className="step-number">01</span>
-          </div>
-          <div className="workflow-step">
-            <span className="workflow-icon">
-              <Mail size={21} />
-            </span>
-            <div>
-              <strong>Get the details</strong>
-              <p>Public contacts, websites, and sources.</p>
-            </div>
-            <span className="step-number">02</span>
-          </div>
-          <div className="workflow-step">
-            <span className="workflow-icon">
-              <PanelsTopLeft size={21} />
-            </span>
-            <div>
-              <strong>Make the next move</strong>
-              <p>Save leads and track your progress.</p>
-            </div>
-            <span className="step-number">03</span>
-          </div>
-          <div className="workflow-bottom">
-            <span>DISCOVER</span>
-            <ArrowRight size={14} />
-            <span>RESEARCH</span>
-            <ArrowRight size={14} />
-            <span>CONNECT</span>
-          </div>
-        </aside>
+        <MarketIllustration />
       </section>
       <section className="preview">
         <div className="preview-top">
