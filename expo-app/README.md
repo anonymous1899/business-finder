@@ -1,10 +1,10 @@
 # Business Finder — Expo Go app
 
-The current mobile implementation is a native React Native / Expo SDK 57 app in this folder. The website stays in the repository root; `mobile/` retains the previous Capacitor implementation.
+The current mobile implementation is a native React Native / Expo SDK 58 app in this folder. The website stays in the repository root; `mobile/` retains the previous Capacitor implementation.
 
 ## Run privately on your phone
 
-1. Install the SDK 57-compatible Expo Go app from https://expo.dev/go.
+1. Install the SDK 58-compatible Expo Go app from https://expo.dev/go.
 2. Keep the computer and phone on the same trusted Wi-Fi network. Disable VPN routing that prevents local access.
 3. From the repository root, run `npm run dev -- --hostname 0.0.0.0 --port 4322` and, in a second terminal, `npm run worker:local` (existing server configuration required).
 4. In this folder run `npm ci`, then `npm run start:local`. This writes an ignored `.env.local` with your computer's LAN address and displays a QR code. If the computer has multiple adapters, set `BF_LAN_IP` to the correct Wi-Fi IPv4 address before starting.

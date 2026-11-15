@@ -31,8 +31,12 @@ export default function Layout() {
               name="index"
               options={{
                 title: "Discover",
-                tabBarIcon: ({ color, size }) => (
-                  <Ionicons name="search-outline" color={color} size={size} />
+                tabBarIcon: ({ focused, size }) => (
+                  <Ionicons
+                    name="search-outline"
+                    color={focused ? colors.accent : colors.muted}
+                    size={size}
+                  />
                 ),
               }}
             />
@@ -40,8 +44,12 @@ export default function Layout() {
               name="leads"
               options={{
                 title: "Leads",
-                tabBarIcon: ({ color, size }) => (
-                  <Ionicons name="bookmark-outline" color={color} size={size} />
+                tabBarIcon: ({ focused, size }) => (
+                  <Ionicons
+                    name="bookmark-outline"
+                    color={focused ? colors.accent : colors.muted}
+                    size={size}
+                  />
                 ),
               }}
             />
@@ -49,8 +57,12 @@ export default function Layout() {
               name="history"
               options={{
                 title: "History",
-                tabBarIcon: ({ color, size }) => (
-                  <Ionicons name="time-outline" color={color} size={size} />
+                tabBarIcon: ({ focused, size }) => (
+                  <Ionicons
+                    name="time-outline"
+                    color={focused ? colors.accent : colors.muted}
+                    size={size}
+                  />
                 ),
               }}
             />
@@ -58,8 +70,12 @@ export default function Layout() {
               name="account"
               options={{
                 title: "Account",
-                tabBarIcon: ({ color, size }) => (
-                  <Ionicons name="person-outline" color={color} size={size} />
+                tabBarIcon: ({ focused, size }) => (
+                  <Ionicons
+                    name="person-outline"
+                    color={focused ? colors.accent : colors.muted}
+                    size={size}
+                  />
                 ),
               }}
             />
@@ -69,4 +85,3 @@ export default function Layout() {
     </SafeAreaProvider>
   );
 }
-

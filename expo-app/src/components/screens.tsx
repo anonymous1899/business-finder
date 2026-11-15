@@ -96,7 +96,7 @@ function BusinessCard({
           b.category ||
           "Local business"}
       </Text>
-      {b.description ? <Text style={s.body}>{b.description}</Text> : null}
+      {b.description ? <Text style={s.body}>{b.description}</Text> : undefined}
       <Contact label="Address" value={b.address} />
       <Contact
         label="Phone"
@@ -119,7 +119,7 @@ function BusinessCard({
       />
       {b.email ? (
         <Text style={s.small}>Published address · delivery not verified</Text>
-      ) : null}
+      ) : undefined}
       <Contact
         label="Website"
         value={website ? new URL(website).hostname : undefined}
@@ -144,7 +144,7 @@ function BusinessCard({
           }
           onPress={() => void w.action(() => w.verify(b))}
         />
-      ) : null}
+      ) : undefined}
       {!lead ? (
         <Button
           disabled={
@@ -206,7 +206,7 @@ function BusinessCard({
               value={b.emailSource}
               url={b.emailSource}
             />
-          ) : null}
+          ) : undefined}
           {b.evidence?.map((e, i) => (
             <Text key={i} style={s.small}>
               • {e}
@@ -216,7 +216,7 @@ function BusinessCard({
             Source IDs: {b.sourceIds?.join(", ") || "Not provided"}
           </Text>
         </View>
-      ) : null}
+      ) : undefined}
       <Text style={s.small}>
         {b.provenance.attribution} · {b.provenance.license}
       </Text>
@@ -330,7 +330,7 @@ export function Discover() {
             />
             <Text style={s.small}>Up to 20 results · 1 search credit</Text>
           </>
-        ) : null}
+        ) : undefined}
       </View>
       {w.job ? (
         <>
@@ -347,7 +347,7 @@ export function Discover() {
                   : `Search ${w.job.status}…`
               }
             />
-          ) : null}
+          ) : undefined}
           {w.results.length ? (
             <>
               <Field
@@ -366,9 +366,9 @@ export function Discover() {
                 onChange={setFilter}
               />
             </>
-          ) : null}
+          ) : undefined}
         </>
-      ) : null}
+      ) : undefined}
     </View>
   );
   return (
@@ -405,9 +405,9 @@ export function Discover() {
                     setQuery("");
                   }}
                 />
-              ) : null}
+              ) : undefined}
             </View>
-          ) : null
+          ) : undefined
         }
         ListFooterComponent={
           w.cursor ? (
@@ -416,7 +416,7 @@ export function Discover() {
               disabled={w.busy}
               onPress={() => void w.action(w.more)}
             />
-          ) : null
+          ) : undefined
         }
       />
     </KeyboardAvoidingView>
@@ -455,7 +455,7 @@ export function Leads() {
             Keep promising businesses and the next step in one place.
           </Text>
           <Feedback />
-          {w.busy ? <Loading /> : null}
+          {w.busy ? <Loading /> : undefined}
         </View>
       }
       ListEmptyComponent={
@@ -463,7 +463,7 @@ export function Leads() {
           <Text style={s.body}>
             Save a business from Discover to start your pipeline.
           </Text>
-        ) : null
+        ) : undefined
       }
       ListFooterComponent={
         w.leadCursor ? (
@@ -472,7 +472,7 @@ export function Leads() {
             disabled={w.busy}
             onPress={() => void w.action(w.moreLeads)}
           />
-        ) : null
+        ) : undefined
       }
     />
   );
@@ -496,13 +496,13 @@ export function History() {
           <Text style={s.eyebrow}>PICK UP WHERE YOU LEFT OFF</Text>
           <Text style={s.title}>Search history</Text>
           <Feedback />
-          {w.busy ? <Loading /> : null}
+          {w.busy ? <Loading /> : undefined}
         </View>
       }
       ListEmptyComponent={
         !w.busy ? (
           <Text style={s.body}>Your searches will appear here.</Text>
-        ) : null
+        ) : undefined
       }
       renderItem={({ item }) => (
         <Pressable
