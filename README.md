@@ -99,3 +99,6 @@ Website and Android/iOS app source are hosted in the private [anonymous1899/busi
 Firebase App Hosting configuration is prepared in `apphosting.yaml`. The public deployment is pending owner activation of Blaze billing and runtime/queue provisioning; no public URL is live yet.
 
 See [architecture and security](docs/ARCHITECTURE.md), [deployment](docs/DEPLOYMENT.md), and [status](docs/STATUS.md).
+
+## Expo Go mobile app
+The current native mobile app is in [expo-app](expo-app/README.md). It supports Android and iPhone previews through Expo Go, with the existing website and backend. See its README for private same-Wi-Fi testing.

@@ -1,0 +1,34 @@
+{
+  "expo": {
+    "name": "Business Finder",
+    "slug": "business-finder",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "businessfinder",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.businessfinder.app"
+    },
+    "android": {
+      "package": "com.businessfinder.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#f7f6f2"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/icon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font"
+    ],
+    "extra": {
+      "description": "Private Expo Go testing; local backend required."
+    }
+  }
+}
